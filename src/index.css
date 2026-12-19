@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #f8fafc;
+    --bg-sidebar: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-elevated: #eef2f7;
+    --border-hairline: #e2e8f0;
+    --brand-primary: #0b2545;
+    --brand-hover: #103159;
+    --brand-accent: #f97316;
+    --brand-accent-hover: #ea580c;
+    --brand-tint: #eef2f7;
+    --accent-tint: #fff7ed;
+    --text-primary: #0b2545;
+    --text-muted: #475569;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f8fafc;
+    color: #0b2545;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #ffedd5;
+    color: #0b2545;
+  }
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Official Brand Accent Bar */
+.brand-accent-bar {
+  background: linear-gradient(90deg, #0b2545 0%, #0b2545 62%, #f97316 62%, #fb923c 100%);
+}
+
+/* Crisp Light Institute Surfaces */
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgba(11, 37, 69, 0.05);
+}
+
+.surface-inset,
+.inset-card {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+}
+
+.input-obsidian,
+.input-field {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0b2545;
+  border-radius: 0.625rem;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input-obsidian:focus,
+.input-field:focus {
+  border-color: #0b2545;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+}
+
+.input-obsidian::placeholder,
+.input-field::placeholder {
+  color: #94a3b8;
+}
+
+select.input-field option,
+select.input-obsidian option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* Subtle entrance transition */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-panel-in {
+  animation: fadeSlideIn 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel-in {
+    animation: none;
+  }
+}
+
+/* Clean Light Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

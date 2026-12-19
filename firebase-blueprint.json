@@ -1,0 +1,807 @@
+{
+  "entities": {
+    "Institute": {
+      "title": "Institute",
+      "description": "Coaching institute profile, settings, currency, notification defaults, and security policy.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "website": { "type": "string", "maxLength": 200 },
+        "currencyCode": { "type": "string", "maxLength": 8 },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerEmail": { "type": "string", "maxLength": 160 },
+        "whatsappEnabled": { "type": "boolean" },
+        "whatsappTemplatePrefix": { "type": "string", "maxLength": 120 },
+        "whatsappCloudConfigured": { "type": "boolean" },
+        "whatsappPhoneNumberId": { "type": "string", "maxLength": 80 },
+        "smsProviderConfigured": { "type": "boolean" },
+        "smsProviderName": { "type": "string", "maxLength": 80 },
+        "smsSenderId": { "type": "string", "maxLength": 32 },
+        "smsApiEndpoint": { "type": "string", "maxLength": 300 },
+        "overdueDailyLateFee": { "type": "number" },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "subjectsCatalog": { "type": "array" },
+        "autoAbsenceAlert": { "type": "boolean" },
+        "autoFeeReminder": { "type": "boolean" },
+        "twoFactorRequired": { "type": "boolean" },
+        "sessionTimeoutMinutes": { "type": "number" },
+        "instituteCode": { "type": "string", "maxLength": 40 },
+        "saasPlan": { "type": "string", "enum": ["starter", "growth", "enterprise"] },
+        "maxStudents": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "name", "currencyCode"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and portal role (owner, teacher, student, parent).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["owner", "teacher", "student", "parent"] },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "pending_verification", "inactive", "suspended"] },
+        "linkedStudentIds": { "type": "array" },
+        "assignedBatchIds": { "type": "array" },
+        "enrolledBatchIds": { "type": "array" },
+        "authorizedTeacherIds": { "type": "array" },
+        "lastSyncedBatchId": { "type": "string", "maxLength": 128 },
+        "lastSyncedEnrollmentId": { "type": "string", "maxLength": 128 },
+        "gender": { "type": "string", "enum": ["boy", "girl", "other"] },
+        "avatarType": { "type": "string", "enum": ["boy", "girl", "teacher", "parent", "owner", "custom"] },
+        "photoURL": { "type": "string", "maxLength": 45000 },
+        "parentPhone": { "type": "string", "maxLength": 40 },
+        "parentEmail": { "type": "string", "maxLength": 160 },
+        "relationship": { "type": "string", "maxLength": 40 },
+        "subjects": { "type": "array" },
+        "rollNumber": { "type": "string", "maxLength": 40 },
+        "admissionId": { "type": "string", "maxLength": 32 },
+        "admissionSeq": { "type": "number" },
+        "memberCode": { "type": "string", "maxLength": 32 },
+        "memberSeq": { "type": "number" },
+        "course": { "type": "string", "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 60 },
+        "address": { "type": "string", "maxLength": 240 },
+        "admissionDate": { "type": "string", "maxLength": 32 },
+        "otpVerified": { "type": "boolean" },
+        "passwordSet": { "type": "boolean" },
+        "accountActivated": { "type": "boolean" },
+        "linkedProfileUid": { "type": "string", "maxLength": 128 },
+        "passwordResetRequestedAt": { "type": "string", "maxLength": 64 },
+        "invitationStatus": { "type": "string", "enum": ["pending", "sent", "activated", "revoked"] },
+        "invitationTokenId": { "type": "string", "maxLength": 64 },
+        "invitationSentAt": { "type": "string", "maxLength": 64 },
+        "invitationExpiresAt": { "type": "string", "maxLength": 64 },
+        "activatedAt": { "type": "string", "maxLength": 64 },
+        "notifyOnAbsence": { "type": "boolean" },
+        "notifyOnNotices": { "type": "boolean" },
+        "notifyOnFees": { "type": "boolean" },
+        "whatsappNotifications": { "type": "boolean" },
+        "smsNotifications": { "type": "boolean" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "isTestAccount": { "type": "boolean" },
+        "isTestData": { "type": "boolean" },
+        "testLabel": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "email", "displayName", "phone", "role", "notifyOnAbsence", "notifyOnNotices"]
+    },
+    "RoleInvite": {
+      "title": "RoleInvite",
+      "description": "Owner-issued role assignment invite keyed by sanitized lowercase email.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 160 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["owner", "teacher", "student", "parent"] },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "linkedStudentIds": { "type": "array" },
+        "batchIds": { "type": "array" },
+        "subjects": { "type": "array" },
+        "rollNumber": { "type": "string", "maxLength": 40 },
+        "admissionId": { "type": "string", "maxLength": 32 },
+        "memberCode": { "type": "string", "maxLength": 32 },
+        "memberSeq": { "type": "number" },
+        "preCreatedUserId": { "type": "string", "maxLength": 128 },
+        "claimedUid": { "type": "string", "maxLength": 128 },
+        "course": { "type": "string", "maxLength": 120 },
+        "gender": { "type": "string", "enum": ["boy", "girl", "other"] },
+        "claimed": { "type": "boolean" },
+        "invitationStatus": { "type": "string", "enum": ["pending", "sent", "activated", "revoked"] },
+        "invitationTokenId": { "type": "string", "maxLength": 64 },
+        "invitationSentAt": { "type": "string", "maxLength": 64 },
+        "invitationExpiresAt": { "type": "string", "maxLength": 64 },
+        "activatedAt": { "type": "string", "maxLength": 64 },
+        "revokedAt": { "type": "string", "maxLength": 64 },
+        "isTestAccount": { "type": "boolean" },
+        "testLabel": { "type": "string", "maxLength": 40 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "email", "displayName", "role", "createdBy"]
+    },
+    "Batch": {
+      "title": "Batch",
+      "description": "Coaching batch/cohort with subject, schedule, room, and assigned teacher.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "schedule": { "type": "string", "maxLength": 140 },
+        "room": { "type": "string", "maxLength": 80 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "standard": { "type": "string", "maxLength": 60 },
+        "academicSession": { "type": "string", "maxLength": 40 },
+        "monthlyFee": { "type": "number" },
+        "capacity": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "inactive", "archived"] },
+        "isTestAccount": { "type": "boolean" },
+        "testLabel": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "name", "subject", "schedule", "room", "teacherId", "teacherName"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student enrollment mapping to a batch and optional parent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "inactive", "completed"] },
+        "enrolledAt": { "type": "string", "maxLength": 64 },
+        "isTestAccount": { "type": "boolean" },
+        "testLabel": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "batchId", "studentId", "status"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance session log per student and batch.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "sessionDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["present", "late", "absent", "excused"] },
+        "method": { "type": "string", "enum": ["manual", "qr", "biometric", "auto"] },
+        "markedBy": { "type": "string", "maxLength": 128 },
+        "markedByName": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "batchId", "studentId", "sessionDate", "status", "method"]
+    },
+    "TeacherAttendanceRecord": {
+      "title": "TeacherAttendanceRecord",
+      "description": "Faculty attendance check-in/out and daily status record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["present", "late", "half_day", "leave", "absent"] },
+        "checkInTime": { "type": "string", "maxLength": 32 },
+        "checkOutTime": { "type": "string", "maxLength": 32 },
+        "markedBy": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "teacherId", "teacherName", "date", "status"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Institute announcements and targeted notices.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "audience": { "type": "string", "enum": ["all", "students", "parents", "teachers"] },
+        "priority": { "type": "string", "enum": ["normal", "important", "urgent"] },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "whatsappDispatched": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "title", "body", "audience", "authorName", "createdAt"]
+    },
+    "FeeRecord": {
+      "title": "FeeRecord",
+      "description": "Student fee invoice, payment status, and receipt details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "studentCode": { "type": "string", "maxLength": 40 },
+        "studentPhone": { "type": "string", "maxLength": 40 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "batchName": { "type": "string", "maxLength": 120 },
+        "course": { "type": "string", "maxLength": 120 },
+        "admissionDate": { "type": "string", "maxLength": 32 },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "parentName": { "type": "string", "maxLength": 120 },
+        "parentRelationship": { "type": "string", "maxLength": 40 },
+        "parentPhone": { "type": "string", "maxLength": 40 },
+        "parentContactLabel": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "amount": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "discountReason": { "type": "string", "maxLength": 200 },
+        "lateFee": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "currencyCode": { "type": "string", "maxLength": 8 },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "paidDate": { "type": "string", "maxLength": 32 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "upi", "bank_transfer", "card", "cheque"] },
+        "status": { "type": "string", "enum": ["pending", "partial", "paid", "overdue"] },
+        "receiptNo": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "paymentHistory": { "type": "array" },
+        "isTestData": { "type": "boolean" },
+        "testLabel": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "studentId", "batchId", "batchName", "title", "amount", "dueDate", "status"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Batch study materials, notes, and handouts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "batchName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "format": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "resourceUrl": { "type": "string", "maxLength": 500 },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "uploadedByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "batchId", "title", "subject", "format", "summary"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Published examination score and rank record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "examTitle": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "examDate": { "type": "string", "maxLength": 32 },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "grade": { "type": "string", "maxLength": 16 },
+        "rank": { "type": "number" },
+        "remarks": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "batchId", "studentId", "examTitle", "subject", "examDate", "score", "maxScore", "grade", "remarks"]
+    },
+    "TimetableSlot": {
+      "title": "TimetableSlot",
+      "description": "Weekly class schedule slot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "dayOfWeek": { "type": "string", "maxLength": 32 },
+        "timeRange": { "type": "string", "maxLength": 64 },
+        "room": { "type": "string", "maxLength": 80 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "batchId", "subject", "dayOfWeek", "timeRange", "room", "teacherName"]
+    },
+    "OnlineClass": {
+      "title": "OnlineClass",
+      "description": "Scheduled or live online class session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "batchName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "scheduledDate": { "type": "string", "maxLength": 32 },
+        "startTime": { "type": "string", "maxLength": 32 },
+        "durationMinutes": { "type": "number" },
+        "meetingUrl": { "type": "string", "maxLength": 500 },
+        "platform": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["scheduled", "live", "completed", "cancelled"] },
+        "recordingUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "batchId", "title", "subject", "teacherId", "teacherName", "scheduledDate", "startTime", "meetingUrl", "status"]
+    },
+    "ExamTest": {
+      "title": "ExamTest",
+      "description": "Timed online or offline assessment test.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "batchName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "scheduledDate": { "type": "string", "maxLength": 32 },
+        "startTime": { "type": "string", "maxLength": 32 },
+        "durationMinutes": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "scheduled", "published", "completed", "closed"] },
+        "instructions": { "type": "string", "maxLength": 2000 },
+        "questions": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "batchId", "title", "subject", "scheduledDate", "durationMinutes", "totalMarks", "status"]
+    },
+    "TestAnswerKey": {
+      "title": "TestAnswerKey",
+      "description": "Published answer keys and solutions for a test.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "testId": { "type": "string", "maxLength": 128 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "published": { "type": "boolean" },
+        "answers": { "type": "object" },
+        "explanations": { "type": "object" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "testId", "published"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Student attempt and evaluation for a test.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "testId": { "type": "string", "maxLength": 128 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "answers": { "type": "object" },
+        "status": { "type": "string", "enum": ["in_progress", "submitted", "evaluated"] },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "percentage": { "type": "number" },
+        "rank": { "type": "number" },
+        "feedback": { "type": "string", "maxLength": 1000 },
+        "startedAt": { "type": "string", "maxLength": 64 },
+        "submittedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "testId", "batchId", "studentId", "status"]
+    },
+    "PerformanceAssessment": {
+      "title": "PerformanceAssessment",
+      "description": "Teacher rubric assessment of a student across academic dimensions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "term": { "type": "string", "maxLength": 64 },
+        "conceptMastery": { "type": "number" },
+        "studyRegularity": { "type": "number" },
+        "testAccuracy": { "type": "number" },
+        "classParticipation": { "type": "number" },
+        "overallGrade": { "type": "string", "maxLength": 16 },
+        "remarks": { "type": "string", "maxLength": 1000 },
+        "assessedBy": { "type": "string", "maxLength": 128 },
+        "assessedByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "studentId", "batchId", "subject", "term", "conceptMastery", "studyRegularity", "testAccuracy", "classParticipation", "remarks"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Targeted in-app and WhatsApp-ready notifications for students, parents, teachers, and owners.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "recipientRole": { "type": "string", "enum": ["all", "owner", "teacher", "student", "parent"] },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["attendance", "fee", "exam", "notice", "message"] },
+        "title": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "whatsappReady": { "type": "boolean" },
+        "channel": { "type": "string", "enum": ["in_app", "whatsapp", "sms", "both"] },
+        "isTestAccount": { "type": "boolean" },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "recipientRole", "category", "title", "message", "senderId", "senderName", "createdAt"]
+    },
+    "CommunicationMessage": {
+      "title": "CommunicationMessage",
+      "description": "Direct parent-teacher-owner messages and WhatsApp dispatch logs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderRole": { "type": "string", "enum": ["owner", "teacher", "student", "parent"] },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "recipientPhone": { "type": "string", "maxLength": 40 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "channel": { "type": "string", "enum": ["in_app", "whatsapp", "sms", "both"] },
+        "deliveryStatus": { "type": "string", "enum": ["previewed", "sent", "blocked_unconfigured", "confirmed"] },
+        "subject": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 2500 },
+        "isTestAccount": { "type": "boolean" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "senderId", "senderName", "senderRole", "recipientId", "channel", "body", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable audit trail for sensitive institute changes such as attendance edits, fee discounts/payments, and role changes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "actorId": { "type": "string", "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "actorRole": { "type": "string", "enum": ["owner", "teacher", "student", "parent"] },
+        "action": { "type": "string", "enum": ["attendance_update", "fee_update", "role_change", "exam_evaluation", "institute_settings", "bulk_messaging", "teacher_attendance", "progress_reminder", "backup_restore"] },
+        "entityType": { "type": "string", "maxLength": 64 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "previousValue": { "type": "string", "maxLength": 300 },
+        "newValue": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "actorId", "actorName", "actorRole", "action", "entityType", "entityId", "summary", "createdAt"]
+    },
+    "MessageTemplate": {
+      "title": "MessageTemplate",
+      "description": "Approved WhatsApp Business and SMS bulk messaging templates with placeholder variables.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["fee_pending", "fee_overdue", "fee_late", "fee_today_due", "fee_outstanding", "attendance", "general"] },
+        "channel": { "type": "string", "enum": ["whatsapp", "sms", "both"] },
+        "whatsappTemplateName": { "type": "string", "maxLength": 120 },
+        "whatsappLanguage": { "type": "string", "maxLength": 16 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "variables": { "type": "array" },
+        "approved": { "type": "boolean" },
+        "isSystemDefault": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "name", "category", "channel", "body", "createdBy"]
+    },
+    "MessagingConsent": {
+      "title": "MessagingConsent",
+      "description": "Per-user WhatsApp, SMS, and fee reminder opt-in/opt-out preferences.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "userRole": { "type": "string", "enum": ["owner", "teacher", "student", "parent"] },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsappOptIn": { "type": "boolean" },
+        "smsOptIn": { "type": "boolean" },
+        "feeAlerts": { "type": "boolean" },
+        "optOutReason": { "type": "string", "maxLength": 300 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "userId", "userName", "userRole", "whatsappOptIn", "smsOptIn"]
+    },
+    "MessageCampaign": {
+      "title": "MessageCampaign",
+      "description": "Bulk WhatsApp or SMS dispatch campaign header and aggregate queue counters.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "enum": ["fee_pending", "fee_overdue", "fee_late", "fee_today_due", "fee_outstanding", "attendance", "general"] },
+        "audience": { "type": "string", "enum": ["students", "parents", "both", "custom"] },
+        "channel": { "type": "string", "enum": ["whatsapp", "sms"] },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "batchName": { "type": "string", "maxLength": 120 },
+        "segment": { "type": "string", "maxLength": 80 },
+        "templateId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "createdByRole": { "type": "string", "enum": ["owner", "teacher", "student", "parent"] },
+        "providerMode": { "type": "string", "enum": ["cloud_api", "sms_gateway", "manual_fallback", "blocked_unconfigured"] },
+        "totalRecipients": { "type": "number" },
+        "queuedCount": { "type": "number" },
+        "sentCount": { "type": "number" },
+        "deliveredCount": { "type": "number" },
+        "failedCount": { "type": "number" },
+        "manualShareCount": { "type": "number" },
+        "blockedCount": { "type": "number" },
+        "skippedDuplicateCount": { "type": "number" },
+        "skippedOptOutCount": { "type": "number" },
+        "isTestData": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "title", "category", "audience", "channel", "createdBy", "createdByName", "createdByRole", "providerMode", "totalRecipients", "createdAt"]
+    },
+    "MessageLogEntry": {
+      "title": "MessageLogEntry",
+      "description": "Individual recipient delivery record with deduplication key, retry count, and verified status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "campaignId": { "type": "string", "maxLength": 128 },
+        "dedupKey": { "type": "string", "maxLength": 240 },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "recipientRole": { "type": "string", "enum": ["owner", "teacher", "student", "parent"] },
+        "recipientPhone": { "type": "string", "maxLength": 40 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "channel": { "type": "string", "enum": ["whatsapp", "sms"] },
+        "category": { "type": "string", "enum": ["fee_pending", "fee_overdue", "fee_late", "fee_today_due", "fee_outstanding", "attendance", "general"] },
+        "subject": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 2500 },
+        "attachmentUrl": { "type": "string", "maxLength": 500 },
+        "attachmentType": { "type": "string", "enum": ["pdf", "image", "link"] },
+        "whatsappTemplateName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["queued", "processing", "sent", "delivered", "failed", "manual_share_required", "blocked_unconfigured", "skipped_duplicate", "skipped_opted_out"] },
+        "attempts": { "type": "number" },
+        "maxAttempts": { "type": "number" },
+        "providerMessageId": { "type": "string", "maxLength": 200 },
+        "errorReason": { "type": "string", "maxLength": 400 },
+        "manualShareUrl": { "type": "string", "maxLength": 2500 },
+        "isTestData": { "type": "boolean" },
+        "sentAt": { "type": "string", "maxLength": 64 },
+        "deliveredAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "campaignId", "dedupKey", "recipientId", "recipientName", "recipientRole", "channel", "category", "subject", "body", "status", "attempts", "maxAttempts", "createdAt"]
+    },
+    "ProgressReminder": {
+      "title": "ProgressReminder",
+      "description": "Owner-scheduled student progress review and monthly WhatsApp/PDF share reminder.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "studentCode": { "type": "string", "maxLength": 40 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "batchName": { "type": "string", "maxLength": 120 },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "parentName": { "type": "string", "maxLength": 120 },
+        "parentPhone": { "type": "string", "maxLength": 40 },
+        "studentPhone": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "reminderDate": { "type": "string", "maxLength": 32 },
+        "recurrence": { "type": "string", "enum": ["none", "monthly", "month_end"] },
+        "status": { "type": "string", "enum": ["scheduled", "completed"] },
+        "lastTriggeredDate": { "type": "string", "maxLength": 32 },
+        "lastSharedAt": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 120 },
+        "isTestData": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "studentId", "studentName", "title", "reminderDate", "recurrence", "status", "createdBy"]
+    },
+    "Homework": {
+      "title": "Homework",
+      "description": "Batch homework assignments created by teachers for students and parents to track.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instituteId": { "type": "string", "maxLength": 128 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "batchName": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "assignedDate": { "type": "string", "maxLength": 32 },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "attachmentUrl": { "type": "string", "maxLength": 500 },
+        "assignedBy": { "type": "string", "maxLength": 128 },
+        "assignedByName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "batchId", "subject", "title", "description", "assignedDate", "dueDate"]
+    }
+  },
+  "firestore": {
+    "/institutes/{instituteId}": {
+      "schema": { "$ref": "#/entities/Institute" },
+      "description": "Coaching institute profile and global configuration."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User accounts and portal role metadata."
+    },
+    "/invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/RoleInvite" },
+      "description": "Pre-assigned role invitations created by the Institute Owner."
+    },
+    "/batches/{batchId}": {
+      "schema": { "$ref": "#/entities/Batch" },
+      "description": "Coaching batches and assigned instructors."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Student-to-batch enrollments."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily batch attendance records."
+    },
+    "/teacherAttendance/{recordId}": {
+      "schema": { "$ref": "#/entities/TeacherAttendanceRecord" },
+      "description": "Daily faculty attendance records."
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/Notice" },
+      "description": "Institute announcements and circulars."
+    },
+    "/fees/{feeId}": {
+      "schema": { "$ref": "#/entities/FeeRecord" },
+      "description": "Student fee invoices and receipts."
+    },
+    "/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "Study notes and handouts."
+    },
+    "/examResults/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Published exam scores and rankings."
+    },
+    "/timetable/{slotId}": {
+      "schema": { "$ref": "#/entities/TimetableSlot" },
+      "description": "Weekly batch timetable slots."
+    },
+    "/onlineClasses/{classId}": {
+      "schema": { "$ref": "#/entities/OnlineClass" },
+      "description": "Online class sessions and meeting links."
+    },
+    "/tests/{testId}": {
+      "schema": { "$ref": "#/entities/ExamTest" },
+      "description": "Timed tests and question sets."
+    },
+    "/testAnswerKeys/{keyId}": {
+      "schema": { "$ref": "#/entities/TestAnswerKey" },
+      "description": "Answer keys and explanations for tests."
+    },
+    "/testAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Student test attempts and scores."
+    },
+    "/performanceAssessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/PerformanceAssessment" },
+      "description": "Student performance rubric assessments."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "In-app and WhatsApp notification logs."
+    },
+    "/communications/{messageId}": {
+      "schema": { "$ref": "#/entities/CommunicationMessage" },
+      "description": "Parent-teacher-owner communication messages."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit trail of sensitive actions."
+    },
+    "/messageTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/MessageTemplate" },
+      "description": "Approved WhatsApp Business and SMS bulk message templates."
+    },
+    "/messagingConsents/{consentId}": {
+      "schema": { "$ref": "#/entities/MessagingConsent" },
+      "description": "Recipient WhatsApp and SMS opt-in/opt-out consent records."
+    },
+    "/messageCampaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/MessageCampaign" },
+      "description": "Bulk messaging campaigns with delivery queue metrics."
+    },
+    "/messageLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MessageLogEntry" },
+      "description": "Per-recipient bulk messaging logs, dedup keys, and delivery statuses."
+    },
+    "/progressReminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ProgressReminder" },
+      "description": "Scheduled monthly and custom-date student progress report reminders."
+    },
+    "/homework/{homeworkId}": {
+      "schema": { "$ref": "#/entities/Homework" },
+      "description": "Batch homework assignments managed by teachers and viewed by students and linked parents."
+    }
+  }
+}
